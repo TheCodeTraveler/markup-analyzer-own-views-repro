@@ -2,6 +2,8 @@
 
 CommunityToolkit.Maui.Markup has two analyzer rules, `MCTM001` and `MCTM002`. They turn a typed binding that takes the wrong `BindingContext` type into a build error. They don't check a binding in the constructor of a view your app wrote against the places that use the view. The app builds with no warnings, then throws `InvalidOperationException` when the view gets its `BindingContext`.
 
+Bug report: [CommunityToolkit/Maui.Markup#596](https://github.com/CommunityToolkit/Maui.Markup/issues/596)
+
 ## Run it
 
 ```shell
