@@ -8,7 +8,7 @@ CommunityToolkit.Maui.Markup has two analyzer rules, `MCTM001` and `MCTM002`. Th
 git clone --recurse-submodules https://github.com/TheCodeTraveler/markup-analyzer-own-views-repro && cd markup-analyzer-own-views-repro && ./verify.sh
 ```
 
-You need a .NET 11 SDK (11.0.1xx) and bash. On Windows, use Git Bash. You don't need a .NET MAUI workload, a device or an emulator.
+You need a .NET 11 SDK (11.0.1xx) and bash. On Windows, use Git Bash (not tested yet). You don't need a .NET MAUI workload, a device or an emulator.
 
 ## The mistake
 
@@ -33,7 +33,7 @@ class PersonPage : ContentPage
 }
 ```
 
-The `Gap` project does this in three common ways:
+The `Gap` project does this in three ways:
 
 - `new CompanyCard()` on a page
 - `new DataTemplate(() => new CommentCard())` as an item row
@@ -50,7 +50,7 @@ The `Gap` project does this in three common ways:
 
 ## The analyzer stays silent on purpose
 
-The analyzer stays silent on purpose when it can't prove the type. A false report would break the build of correct code. This is a missing check, not a wrong report.
+When it can't prove the type, it reports nothing, because a false report would break the build of correct code. So this is a missing check, not a wrong report.
 
 Here it reads the card's constructor and [finds no `BindingContext` there](https://github.com/CommunityToolkit/Maui.Markup/blob/211986b4d731f798389515c433184f1968e584e6/src/CommunityToolkit.Maui.Markup.Analyzers/BindingContextResolver.cs#L313-L332). It doesn't look at the places that create the card.
 
